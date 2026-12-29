@@ -21,6 +21,7 @@
 | `seeed-respeaker-lite` | Seeed reSpeaker Lite + XIAO ESP32-S3 | 环形灯 + 麦克风阵列 (实验) | 官方支持 |
 | `halocode` | **Makeblock HaloCode（光环板）** | **12 颗 RGB 矩阵 (IS31FL3731) + 中间物理按键** | **社区逆向移植（已验证）** |
 | `m5stickc-plus` | **M5Stack M5StickC Plus v1.x** | **1.14 寸 ST7789 彩屏 + AXP192 + Button A** | **社区移植（源码补丁）** |
+| `lckfb-szpi-s3` | **立创·实战派 ESP32-S3** | **2.0 寸 ST7789 触摸屏 + ES7210 双麦 + ES8311 + 1W 喇叭，完整 UI + 语音** | **社区移植（进行中）** |
 
 ---
 
@@ -62,6 +63,15 @@
 ### 2. M5Stack M5StickC Plus v1.x
 - **移植细节**：详见 [`boards/m5stack-m5stickc-plus/README.md`](boards/m5stack-m5stickc-plus/README.md)。
 - 通过应用 `m5stickc-plus.patch` 拓展了 ST7789 驱动，支持 135x240 显示状态并适配 AXP192 电源芯片。
+
+### 3. 立创·实战派 ESP32-S3 与 Muse 定制板（两步走）
+
+完整 UI + 语音需要 8MB+ flash、PSRAM、麦克风与扬声器。路线分两步：先把 Muse 固件移植到立创·实战派 ESP32-S3（N16R8 + ES7210 双麦 + ES8311 + NS4150B + 2.0 寸触摸屏）验证体验，再克隆其实战派开源工程（GPL 3.0，立创开源硬件平台）裁剪出桌面「同意键」定制板：删摄像头/TF/IMU/USB HUB，加同意/拒绝双机械键与 4 灯状态环，引脚尽量不变、固件 board 文件共用。
+
+- **评估**：[`custom-board/评估-嘉立创EDA-CLI设计Muse专用板.md`](custom-board/评估-嘉立创EDA-CLI设计Muse专用板.md)
+- **实战派移植准备**（引脚表/移植计划/验证清单）：[`custom-board/实战派移植准备.md`](custom-board/实战派移植准备.md)
+- **定制板规格 v1**：[`custom-board/定制板规格-v1.md`](custom-board/定制板规格-v1.md)
+- 进度跟踪见仓库 Issues。
 
 ---
 
